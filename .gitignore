@@ -6,3 +6,4 @@ episodes_build.log
 voices/*.onnx
 voices/*.onnx.json
 examples/*.wav
+screenshoot/

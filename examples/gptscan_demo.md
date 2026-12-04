@@ -1,4 +1,4 @@
-# Meantime — GPTScan: Detecting Logic Vulnerabilities in Smart Contracts by
+# Meantime — GPTScan: Detecting Logic Vulnerabilities in Smart Contracts by Combining GPT with Program Analysis
 
 **Maya:** Welcome back to Meantime. I’m Maya. You’re probably squeezing in a workout or a commute right now, so we’re going to get straight to the point. Today, we’re looking at a paper that could save your portfolio from a logic bomb. The paper is titled 'GPTScan: Detecting Logic Vulnerabilities in Smart Contracts by Combining GPT with Program Analysis.' Alex, what’s the core problem here that we’re trying to solve?
 

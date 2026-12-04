@@ -42,4 +42,6 @@ for item in "${LIST[@]}"; do
   fi
 done
 echo "=== done: $ok/${#LIST[@]} episodes in $(pwd)/episodes ==="
+# refresh the podcast feed so new episodes show up on your phone (see scripts/serve_feed.sh)
+python -m meantime.feed episodes || true
 ls -lh episodes/*.mp3 2>/dev/null

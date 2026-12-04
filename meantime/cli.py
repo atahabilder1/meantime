@@ -29,7 +29,7 @@ def main(argv=None):
     print(f"[1/3] extracting text from {a.paper}")
     pdf = extract.fetch(a.paper)
     text = extract.to_text(pdf)
-    title = extract.title_of(text)
+    title = extract.title_of(text, pdf)
     print(f"      title: {title}  ({len(text)} chars)")
 
     print(f"[2/3] writing script with model '{a.model}' (~{a.minutes} min)")
