@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <b>Turn research papers into podcast-style audio — and learn in the meantime.</b><br>
-  <i>Fully local: your own LLM server + on-device neural TTS. No cloud, no API keys, no paper ever leaves your machine.</i>
+  <b>Get the big idea of a research paper while you lift, run or cook.</b><br>
+  <i>Papers become two-host podcast episodes, generated fully locally and synced privately to your phone.</i>
 </p>
 
 <p align="center">
@@ -14,13 +14,17 @@
   <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
 </p>
 
+<p align="center"><sub>by <b>Anik Tahabilder</b></sub></p>
+
 ---
 
 ## Why Meantime?
 
-Reading keeps up with a field; **listening** fits into the cracks of a day. Meantime converts a
-paper (a local PDF or an arХiv id) into a natural, two-host **explainer episode** you can play at
-the gym, on a commute, or while doing chores — so your "dead time" becomes review time.
+There are always more papers than hours to read them. But a lot of your day is spent with busy
+hands and a free mind: **at the gym, on a run, cooking dinner, commuting**. Meantime turns that time
+into learning. It converts a paper (a local PDF or an arXiv id) into a short, two-host **explainer
+episode** that gives you the big idea, so that when you sit down to read the paper properly, you
+already know what it's about and why it matters.
 
 It is built for **researchers, PhD students, and busy technical people**. Episodes are written as
 literature-survey / technical explainers, not fluff: they **open with an analogy**, **build the
@@ -55,25 +59,17 @@ No screen needed: press play and put the phone away.
 
 ## How it works
 
-```
-  paper.pdf / arxiv id          local LLM (vLLM or Ollama)          Piper neural TTS
-        │                              │                                  │
-   ┌────▼─────┐     text        ┌──────▼───────┐   two-host script  ┌─────▼──────┐   episode
-   │ extract  │ ───────────────▶│   script     │ ──────────────────▶│    tts     │ ─────────▶  .mp3
-   │ (pdftotext)                │ (dialogue gen)│   [{speaker,text}] │ (2 voices) │
-   └──────────┘                 └──────────────┘                    └─────┬──────┘
-                                                                          │ episodes/*.mp3
-   iPhone (Apple Podcasts)     Tailscale HTTPS (tailnet-only)       ┌─────▼──────┐
-   offline · lock screen  ◀─────────────────────────────────────────│    feed    │  feed.xml
-   speed · resume                                                   │ (RSS + art)│
-                                                                    └────────────┘
-```
+<p align="center">
+  <img src="docs/how-it-works.svg" alt="Paper → local LLM script → two voices → private feed → listen on your phone" width="100%">
+</p>
 
-| Stage | File | What it does |
+Under the hood, each step is one small Python module:
+
+| Step | File | What it does |
 |-------|------|--------------|
-| 1. Extract | `meantime/extract.py` | Fetches a PDF (path, arХiv id, or URL), pulls clean text, trims references, finds the full title |
+| 1. Extract | `meantime/extract.py` | Fetches a PDF (path, arXiv id, or URL), pulls clean text, trims references, finds the full title |
 | 2. Script | `meantime/script.py` | Prompts a **local** LLM to write a 24–40 turn two-host dialogue (analogy-first, architecture-in-words) |
-| 3. TTS | `meantime/tts.py` | Renders each turn with a per-speaker Piper voice, stitches to one **MP3** |
+| 3. Voices | `meantime/tts.py` | Renders each turn with a per-speaker Piper voice, stitches to one **MP3** |
 | 4. Feed | `meantime/feed.py` | Turns the episodes folder into a private podcast RSS feed (titles, durations, cover art, full script as show notes) |
 | LLM client | `meantime/llm.py` | OpenAI-compatible client pointing at your local models |
 | CLI | `meantime/cli.py` | `python -m meantime.cli <paper>` runs stages 1–3; `python -m meantime.feed` runs stage 4 |
@@ -175,6 +171,11 @@ Several good projects turn papers into audio — [Podcastfy](https://github.com/
 [PDF2Audio](https://github.com/lamm-mit/PDF2Audio), Meta's NotebookLlama. Most assume a **cloud API**
 (OpenAI / Gemini / ElevenLabs). Meantime's niche is **local-first, privacy-preserving, research-grade
 explainers** that you own end to end.
+
+## Author
+
+Built by **Anik Tahabilder** ([@atahabilder1](https://github.com/atahabilder1)), originally to keep up
+with LLM × blockchain security papers between workouts.
 
 ## License
 

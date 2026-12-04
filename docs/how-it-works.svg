@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#121a33"/>
+      <stop offset="1" stop-color="#1b1033"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ee7ff"/>
+      <stop offset="0.5" stop-color="#8b7bff"/>
+      <stop offset="1" stop-color="#ff7bd5"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b7bff"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="400" rx="16" fill="url(#bg)"/>
+
+  <!-- zones -->
+  <rect x="28" y="42" width="978" height="262" rx="14" fill="none" stroke="#2c3858" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="48" y="74" font-size="17" font-weight="600" fill="#6ee7ff" letter-spacing="1.5">ON YOUR COMPUTER · fully local, no cloud</text>
+  <rect x="1020" y="42" width="232" height="262" rx="14" fill="none" stroke="#5a3b66" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="1040" y="74" font-size="17" font-weight="600" fill="#ff7bd5" letter-spacing="1.5">ON YOUR PHONE</text>
+
+  <!-- cards -->
+  <g font-size="16" fill="#aab4d4" text-anchor="middle">
+    <g transform="translate(48,100)">
+      <rect width="200" height="184" rx="12" fill="#1a2440" stroke="#33426a"/>
+      <circle cx="100" cy="36" r="18" fill="url(#accent)"/><text x="100" y="42" font-size="17" font-weight="700" fill="#0b1220">1</text>
+      <text x="100" y="92" font-size="22" font-weight="700" fill="#f3f6ff">Paper</text>
+      <text x="100" y="124">PDF, arXiv id</text><text x="100" y="146">or URL</text>
+    </g>
+    <g transform="translate(290,100)">
+      <rect width="200" height="184" rx="12" fill="#1a2440" stroke="#33426a"/>
+      <circle cx="100" cy="36" r="18" fill="url(#accent)"/><text x="100" y="42" font-size="17" font-weight="700" fill="#0b1220">2</text>
+      <text x="100" y="92" font-size="22" font-weight="700" fill="#f3f6ff">Local LLM</text>
+      <text x="100" y="124">writes a two-host</text><text x="100" y="146">explainer script</text>
+      <text x="100" y="168" font-size="14" fill="#6f7aa0">vLLM or Ollama</text>
+    </g>
+    <g transform="translate(532,100)">
+      <rect width="200" height="184" rx="12" fill="#1a2440" stroke="#33426a"/>
+      <circle cx="100" cy="36" r="18" fill="url(#accent)"/><text x="100" y="42" font-size="17" font-weight="700" fill="#0b1220">3</text>
+      <text x="100" y="92" font-size="22" font-weight="700" fill="#f3f6ff">Voices</text>
+      <text x="100" y="124">two neural voices</text><text x="100" y="146">→ one MP3 episode</text>
+      <text x="100" y="168" font-size="14" fill="#6f7aa0">Piper TTS</text>
+    </g>
+    <g transform="translate(774,100)">
+      <rect width="210" height="184" rx="12" fill="#1a2440" stroke="#33426a"/>
+      <circle cx="105" cy="36" r="18" fill="url(#accent)"/><text x="105" y="42" font-size="17" font-weight="700" fill="#0b1220">4</text>
+      <text x="105" y="92" font-size="22" font-weight="700" fill="#f3f6ff">Private feed</text>
+      <text x="105" y="124">podcast RSS of all</text><text x="105" y="146">your episodes</text>
+      <text x="105" y="168" font-size="14" fill="#6f7aa0">served over Tailscale</text>
+    </g>
+    <g transform="translate(1036,100)">
+      <rect width="200" height="184" rx="12" fill="#2a1a3a" stroke="#6a3f78"/>
+      <circle cx="100" cy="36" r="18" fill="url(#accent)"/><text x="100" y="42" font-size="17" font-weight="700" fill="#0b1220">5</text>
+      <text x="100" y="92" font-size="22" font-weight="700" fill="#f3f6ff">Listen</text>
+      <text x="100" y="124">Apple Podcasts,</text><text x="100" y="146">offline, hands-free</text>
+      <text x="100" y="168" font-size="14" fill="#a07ab0">new episodes auto-sync</text>
+    </g>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#8b7bff" stroke-width="3" marker-end="url(#arrow)">
+    <line x1="252" y1="192" x2="284" y2="192"/>
+    <line x1="494" y1="192" x2="526" y2="192"/>
+    <line x1="736" y1="192" x2="768" y2="192"/>
+    <line x1="988" y1="192" x2="1030" y2="192"/>
+  </g>
+
+  <!-- the point -->
+  <text x="640" y="356" text-anchor="middle" font-size="22" fill="#c3cbe6">Generate once at your desk  →  get the big idea while you <tspan font-weight="700" fill="url(#accent)">lift · run · cook · commute</tspan></text>
+</svg>
